@@ -17,6 +17,8 @@ marrowctl tunnel check
 
 Visitors arriving through the tunnel always have to sign in. Home network trust never applies to them.
 
+The page offers four choices: **Off**, **Quick link**, **My domain** and **Already set up**.
+
 ## Behind a reverse proxy
 
 Marrow works behind nginx, Caddy, Traefik and the like. Three things matter:

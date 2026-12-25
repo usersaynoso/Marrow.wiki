@@ -6,6 +6,8 @@ Where your films and series live, how files are named, how a finished download g
 
 Settings, Storage and folders. Add at least one folder for films and one for series. Each folder has its own naming layout.
 
+To rename files you already have after changing a layout, use **Rename files to match the naming scheme** on the same page.
+
 Changing a title's library folder does not move its existing files. New downloads go to the new folder.
 
 ## Kinds of storage
@@ -68,15 +70,20 @@ For series only:
 
 1. The download client reports the download finished.
 2. Marrow looks at what arrived. Samples and fakes are filtered out. Anything doubtful, including RAR and ZIP archives, is quarantined for you to decide on.
-3. The video is named by the folder's layout.
-4. **Torrents are hardlinked**, so the file is in the library and still seeding from the downloads folder, taking space once. This needs both on one filesystem; otherwise Marrow copies. **Usenet downloads are moved.**
-5. Your media servers are told, subtitles are fetched, and notifications go out.
+3. Episodes of a season pack that you do not monitor are left out. A pack you chose by hand with nothing monitored in it is imported whole.
+4. The video is named by the folder's layout.
+5. **Torrents are hardlinked**, so the file is in the library and still seeding from the downloads folder, taking space once. This needs both on one filesystem; otherwise Marrow copies. **Usenet downloads are moved.**
+6. Your media servers are told, subtitles are fetched, and notifications go out.
 
 Paths that come from releases are cleaned before use, so a download cannot write outside the library.
 
 ## The trash
 
-Deleted and replaced files go to the trash first, and are kept for a while before they are removed for good. Settings, Trash (editors and admins) shows what is there and lets you put a file back. Deleting files in bulk needs the admin role.
+Deleted and replaced files go to the trash first. They are kept for seven days, then removed for good. An admin can change that with **Keep deleted files for (days)**; 0 deletes at once, with no way back.
+
+Settings, Trash shows what is there and lets editors and admins put a file back. Only admins can empty the trash, delete something in it for good, or delete files for many titles at once. The history says who deleted a file, and why ([[Activity and History]]).
+
+Marrow also checks that its files are still on disk. With **Stop monitoring titles whose files I delete** on, a file you delete outside Marrow is not fetched again.
 
 ## Subtitles
 
@@ -88,9 +95,7 @@ Settings, Media servers. Plex, Jellyfin and Emby are told to rescan when somethi
 
 ## The built-in player
 
-Marrow plays anything your browser can decode. Files in a container the browser cannot read (an MKV, say) are repackaged on the fly with ffmpeg, without touching the video. It never re-encodes: a file whose video or audio codec the browser cannot play is handed to Plex, Jellyfin or Emby with a direct link.
-
-Seeking in repackaged playback only reaches as far as ffmpeg has got. Direct playback seeks freely.
+Marrow plays anything your browser can decode, straight from the library. [[Watching and the Player]] has the controls, what will and will not play, and how to watch a film while it is still downloading.
 
 ## Import lists
 
@@ -100,20 +105,21 @@ Settings, Import lists. Watchlists that add titles on their own:
 | --- | --- |
 | IMDb | A list ID (`ls…`) or a user's watchlist (`ur…`) |
 | TMDB | A list, or one of the built-in feeds: popular, trending, upcoming |
-| Trakt | A client ID, a user name, and their watchlist or a named list |
+| Trakt | A client ID of your own, a user name, and their watchlist or a named list |
 | Plex watchlist | A Plex token |
 | RSS | A feed address |
 
+The Trakt list here only adds titles. Keeping what you have watched in step with Trakt is separate, and needs no client ID: see [[Trakt]].
+
 The same page keeps a list of titles to keep out, so a list cannot keep adding back something you removed.
 
-## Calendar, Wanted and the mass editor
+## Calendar, Wanted and changing many titles
 
-- **Calendar** shows what is coming out. Its iCal feed lets a calendar app subscribe. The feed's address contains a long random token, since calendar apps cannot sign in; an admin can replace it if it leaks ([[Security]]).
-- **Wanted** lists what Marrow is still looking for.
-- **The mass editor** on the Films and Series pages changes many titles at once: preset, folder, monitoring, or removal.
+These have moved to a page of their own: [[Browsing and Adding Titles]].
 
 ## Related
 
+- [[Browsing and Adding Titles]]: filters, the table, Discover, Wanted and the Calendar.
 - [[Quality Presets]]: which release is fetched in the first place.
 - [[Indexers and Download Clients]]: paths and hardlinks from the client's side.
 - [[Moving from Radarr and Sonarr]]: taking on a library that already exists.

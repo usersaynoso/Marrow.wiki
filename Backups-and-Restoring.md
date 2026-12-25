@@ -18,7 +18,7 @@ A backup restored without the right key keeps the library but loses every saved 
 
 - **On a schedule:** every 24 hours by default, keeping the newest seven. Both are set under Settings, Backups.
 - **By hand:** **Back up now** on the same page, or `marrowctl backup create`.
-- **Before an upgrade** changes the database layout, automatically.
+- **Before an update** changes the database, by itself. The newest three of these are kept. You do not need to make a backup before updating ([[Updating]]).
 
 Backups you make by hand are never deleted for you.
 
@@ -37,6 +37,8 @@ Restoring replaces the whole database, so it is done from the command line with 
 marrowctl backup restore /path/to/marrow-backup.zip
 ```
 
+   For a backup in the `backups` folder, its name is enough.
+
 3. Start Marrow.
 
 What the command does:
@@ -47,7 +49,9 @@ What the command does:
 - It keeps the database it replaced beside the new one, and says where, in case you want it back.
 - It puts the encryption key back if the archive has one, and tells you if the archive has none and one is needed.
 
-The `.db` snapshots taken before upgrades can be restored the same way.
+The `.db` copies taken before updates are restored the same way. That is also how to go back to an older version of Marrow: [[Updating]] has the steps and the command for each system.
+
+A connection to Trakt may have to be made again after an older backup is restored.
 
 In a container:
 
@@ -67,6 +71,7 @@ If library paths differ on the new machine, change the library folders under Set
 
 ## Related
 
+- [[Updating]]: what happens to the database, and going back.
 - [[Configuration]]: the data folder and the encryption key.
 - [[Security]]: what the key protects.
 - [[Troubleshooting]]

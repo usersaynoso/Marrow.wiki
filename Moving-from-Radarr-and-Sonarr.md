@@ -24,10 +24,12 @@ Give Marrow the address and API key of the other app (Settings, General in Radar
 Marrow brings across:
 
 - every film or series, matched by its TMDB or TVDB id;
-- whether each is monitored, and for series which seasons are;
+- whether each is monitored, and for series which seasons and episodes are;
 - the files each already has, left exactly where they are.
 
 It does not bring across quality profiles, custom formats, indexers or download clients. Choose a Marrow quality preset for the imported titles and set indexers and clients up afresh: there are far fewer settings to get right.
+
+You can bring only the monitored titles, or leave the files out: the switches are **Only monitored titles** and **Take on the files they already have**.
 
 Nothing is changed in Radarr or Sonarr. **Stop them, or turn off their monitoring, once Marrow has taken over, or the two will both download the same things.**
 
@@ -39,7 +41,7 @@ A title whose files cannot be found, or are outside every library folder, is sti
 
 ## From a folder
 
-For a library that was never in Radarr or Sonarr, or to pick up stragglers, scan a library folder. Each title needs its own folder named after it, such as `The Matrix (1999)`. A year in the name helps; an id in the name, as Plex and Jellyfin understand it (`{tmdb-603}`, `[tvdbid-371980]`), makes the match certain.
+For a library that was never in Radarr or Sonarr, or to pick up stragglers, scan a library folder. **Look first** works here too. Each title needs its own folder named after it, such as `The Matrix (1999)`. A year in the name helps; an id in the name, as Plex and Jellyfin understand it (`{tmdb-603}`, `[tvdbid-371980]`), makes the match certain.
 
 Marrow only takes a match it is sure of: the same title, and the same year where the folder gives one. Folders it cannot match are listed with the reason, and left alone. Rename the folder, or add the title by hand and scan again.
 
@@ -59,10 +61,10 @@ Request bots, phone apps and dashboards written for those apps can be pointed at
 
 Marrow answers the parts of each API these tools commonly use:
 
-- **Radarr and Sonarr (API v3):** system status, quality profiles (Marrow's presets), root folders, tags, lookup, listing, adding, updating, deleting, the queue, and search and refresh commands.
+- **Radarr and Sonarr (API v3):** system status, quality profiles (Marrow's presets), root folders, tags, lookup, listing, adding, updating, deleting, listing episodes and changing whether they are monitored, the queue, and search and refresh commands.
 - **Overseerr (API v1):** status, the signed-in user, search, film and series details, listing requests and making one.
 
-It is a subset, not the whole API. A tool that depends on something else (custom formats, release profiles, per-episode endpoints, Overseerr's issue tracker) will not work fully. Compatibility has been tested against Marrow's own test suite, not against each third-party tool.
+It is a subset, not the whole API. A tool that depends on something else (custom formats, release profiles, Overseerr's issue tracker) will not work fully. Compatibility has been tested against Marrow's own test suite, not against each third-party tool.
 
 API keys are made under Settings, Account: see [[Requests and Users]].
 

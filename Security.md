@@ -31,7 +31,7 @@ Every request that changes something needs a header that a web page on another s
 
 ## Secrets at rest
 
-Passwords, tokens and API keys for indexers, download clients, storage, media servers, notifications and the tunnel are encrypted in the database. Each value is sealed with its own random key (AES-256-GCM), and that key is sealed with the master key.
+Passwords, tokens and API keys for indexers, download clients, storage, media servers, notifications and the tunnel, and each person's connection to Trakt, are encrypted in the database. Each value is sealed with its own random key (AES-256-GCM), and that key is sealed with the master key.
 
 The interface never shows a stored secret again: it shows a mask, and saving a form with the mask left in place keeps the stored value. Secrets are removed from logs and from the support bundle.
 
@@ -76,6 +76,7 @@ Please report security problems privately to the maintainer through [GitHub's se
 
 ## Related
 
+- [[Privacy]]: what leaves your machine, and when.
 - [[Remote Access]]
 - [[Requests and Users]]
 - [[Known Limits]]

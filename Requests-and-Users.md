@@ -15,11 +15,17 @@ Settings, Users. Each user has one of four roles, and each role includes everyth
 
 ## Requests
 
-A requester searches for a title and asks for it. What happens next depends on your settings under Settings, Requests:
+A requester searches for a title, or finds it in Discover, and asks for it. For a series they can ask for the whole thing or for chosen seasons. A request can be withdrawn while it is waiting. What happens next depends on your settings under Settings, Requests:
 
-- **Approval.** An editor or admin approves or declines each request on the Requests page. Approved titles are added to the library and searched for like any other.
-- **Approve everything.** Turn this on and every request is approved on arrival. Individual users can also be trusted to have theirs approved automatically.
-- **Quotas.** A default number of requests per window, with the window seven days long unless you change it. A quota of zero means no limit. A user can have a quota of their own. Someone over their quota is told when they may ask again.
+- **Approval.** An editor or admin presses **Approve** or **Deny** on the Requests page. A denial can carry a reason, which the person who asked will see. **Approve all** deals with everything that is waiting. A denied request can still be approved later, with **Approve anyway**. Approved titles are added to the library and searched for like any other.
+- **Approve everything automatically.** Turn this on and every request is approved on arrival. Individual users can also be trusted to have theirs approved automatically.
+- **Quotas.** There is no limit until you set one: a default number of requests per window, with the window seven days long unless you change it. A quota of zero means no limit. A user can have a quota of their own. Denied requests do not count.
+
+The page can show only the requests that need a decision, or those that are approved, available, denied or failed. **Only mine** shows your own.
+
+## What is private to each person
+
+Watched marks, the place reached in a film, and the connection to Trakt belong to each user. Nobody else sees them inside Marrow. See [[Watching and the Player]] and [[Trakt]].
 
 ## Signing in
 
@@ -81,10 +87,11 @@ Settings, Audit log keeps a record of sign-ins and changes: who did what, and wh
 
 ## Home tiles
 
-Settings, Home tiles. The Home page can carry shortcuts to your other services, each with a health badge showing whether it is answering. That makes Marrow a start page for the whole server.
+Settings, Home tiles. The Home page can carry shortcuts to your other services, each with a health badge showing whether it is answering. They stay hidden until an admin turns on **Show services on the home page**. Each tile can be limited to people with a certain role.
 
 ## Related
 
+- [[Browsing and Adding Titles]]: what each role finds on the pages.
 - [[Security]]: the detail behind sign-in, sessions and secrets.
 - [[Remote Access]]: letting people in from outside the house.
 - [[Configuration]]: `marrowctl` and API keys.

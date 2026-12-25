@@ -31,9 +31,9 @@ docker run -d --name marrow -p 7373:7373 -v ./config:/config -v /path/to/data:/d
 [deploy/docker-compose.yml](https://github.com/usersaynoso/Marrow/blob/main/deploy/docker-compose.yml) has the same thing with comments.
 
 - `/config` holds everything Marrow needs to keep. Back it up (see [[Backups and Restoring]]).
-- Mount your library and your download client's folder under **one** parent (`/data` above), and give the download client the same mount. Finished torrents are hardlinked into the library, which only works within one filesystem and one mount. If they are separate mounts, Marrow copies instead: it works, but uses twice the space while the torrent seeds.
+- Mount your library and your download client's folder under **one** parent (`/data` above), and give the download client the same mount. If you want to watch films while they download, the folder for unfinished downloads must be in there too ([[Watching and the Player]]). Finished torrents are hardlinked into the library, which only works within one filesystem and one mount. If they are separate mounts, Marrow copies instead: it works, but uses twice the space while the torrent seeds.
 - The container runs as user 1000. Use `--user` (or `PUID` and `PGID` with the compose file) to match the owner of your media.
-- The image includes ffmpeg and cloudflared, for linux/amd64 and linux/arm64.
+- The image includes ffmpeg and cloudflared, for linux/amd64 and linux/arm64. Anyone can pull it, without signing in to anything.
 
 The wizard only answers from the machine Marrow runs on, and a browser on your laptop is not "the same machine" as a container. Start the container with a setup token: see [[First Run]].
 
@@ -43,7 +43,7 @@ The wizard only answers from the machine Marrow runs on, and a browser on your l
 2. Tick what you want: a Start menu entry, a desktop shortcut, starting Marrow when you sign in, and the icon in the notification area (next to the clock).
 3. Marrow opens in your browser. From then on, find it in the Start menu or click its icon by the clock.
 
-The installer is not signed. If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. Running a newer `Setup.exe` over an old one updates Marrow and keeps your choices.
+The installer is not signed. If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. To update later, run the newer `Setup.exe` over it: see [[Updating]].
 
 `marrowctl.exe` is installed next to the program for recovery commands, since `marrow.exe` has no console window:
 
@@ -140,14 +140,15 @@ Both are optional, on every system. Click the icon for **Start Marrow when I sig
 
 ## ffmpeg
 
-Marrow needs ffmpeg only to play files your browser cannot read directly, and to pull subtitles out of files. The Docker image has it. Elsewhere, install it yourself. If it is not on the PATH, point `MARROW_FFMPEG` and `MARROW_FFPROBE` at it ([[Configuration]]).
+Marrow needs ffmpeg to play files your browser cannot read directly, to play downloads before they finish, and to pull subtitles out of files. The Docker image has it. Elsewhere, install it yourself. If it is not on the PATH, point `MARROW_FFMPEG` and `MARROW_FFPROBE` at it ([[Configuration]]).
 
 ## Updating
 
-Run the new installer (Windows), replace the app in Applications (Mac), install the new package, or replace the binary or pull the new image and restart. Marrow takes a backup of the database before it applies a schema change, and keeps it in the backups folder.
+Install the new version over the old one and start it. Marrow looks after its own database, and there is nothing to back up or change by hand first. With Docker, the container has to be made again from the new image: pulling and restarting is not enough. [[Updating]] has the steps for each system, and how to go back.
 
 ## Next
 
 - [[First Run]] to set Marrow up.
+- [[Updating]] when a new version comes out.
 - [[Remote Access]] if you want it behind a reverse proxy or reachable from outside.
 - [[Troubleshooting]] if it will not start or will not open.

@@ -16,7 +16,7 @@ Presets are under Settings, Quality presets. Each film and series has one, chose
 | **720p - Data Saver** | 720p HDTV, WEBRip, WEB-DL, Blu-ray | 1.2 GB an hour | No | The smallest file, efficient video and audio codecs, a healthy download |
 | **Any - First Match** | Anything | None | No | A healthy download |
 
-The built-in presets are ordinary presets: you can edit them, or copy one and change the copy. If you delete one, Marrow puts it back.
+The built-in presets are ordinary presets: you can edit them, or copy one and change the copy. A built-in preset you delete does not come back.
 
 ## How a release is chosen
 
@@ -61,17 +61,19 @@ A torrent with very few seeders is marked down, and so is an old Usenet post. An
 
 ### 6. Tie-breakers
 
-Among releases on the same rung, the preset's tie-breakers decide: file size (smallest, largest, or not considered), efficient video codecs (AV1 and HEVC), efficient audio codecs (Opus, AAC and E-AC3), download health, and lists of release groups you trust or want to avoid.
+Among releases on the same rung, the preset's tie-breakers decide: file size (smallest, largest, or not considered), efficient video codecs (AV1 and HEVC), efficient audio codecs (Opus, AAC and E-AC3), download health, and a list of release groups you trust. A group on the **Groups to avoid** list is always rejected.
 
 ## Upgrades
 
-A preset with upgrades on keeps looking after the first copy arrives, and replaces it when something higher up the ladder appears. The **upgrade cutoff** is the rung at which it stops: once a title has a copy at the cutoff or above, Marrow is satisfied, and nothing above the cutoff is sought.
+A preset with **Keep upgrading** on keeps looking after the first copy arrives, and replaces it when something higher up the ladder appears. **Stop upgrading at** is the rung at which it stops: once a title has a copy at that rung or above, Marrow is satisfied.
+
+**Replace with a smaller copy** saves space instead. When it is on, a file is swapped for a copy of the same quality that is at least a fifth smaller. Marrow looks about once a week for each monitored title, and whenever you search for a better copy yourself.
 
 The file that was replaced goes to the trash, not straight off the disk ([[Library and Storage]]).
 
 ## Seeing why
 
-On a title's page you can search by hand and see every candidate with its score and, for a rejected one, the reason. That is the quickest way to learn why Marrow chose what it chose, or why it will not take the release you expected.
+On a title's page, **Choose a release** lets you see every candidate with its score and, for a rejected one, the reason. That is the quickest way to learn why Marrow chose what it chose, or why it will not take the release you expected. **Try this preset**, in the preset itself, tests a release name you type in.
 
 ## Coming from Radarr or Sonarr
 

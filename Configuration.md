@@ -26,8 +26,8 @@ With a Linux package, put them in `/etc/marrow/marrow.env`. With Docker, pass th
 | --- | --- |
 | `marrow.db` | The database: library, settings, users, history. |
 | `master.key` | The encryption key, unless it comes from the environment or keyring. |
-| `backups/` | Backup archives ([[Backups and Restoring]]). |
-| `cache/` | Temporary playback files and resized artwork. Safe to delete while Marrow is stopped. |
+| `backups/` | Backup archives, and the copies made before updates ([[Backups and Restoring]]). |
+| `cache/` | Temporary playback files, including what you watch while it downloads, and resized artwork. Safe to delete while Marrow is stopped. |
 
 Keep `marrow.db` and `master.key` together. Saved passwords and API keys are encrypted with the key, and cannot be read without it.
 
@@ -60,7 +60,7 @@ marrowctl version
 | --- | --- |
 | `auth reset` | For when you are locked out. Gives the account (the first admin unless you name one) a new password, the admin role, no two-factor and no open sessions. `--disable-sso` also turns off OpenID Connect and proxy header sign-in. It needs access to the data folder, which is what proves you own the server. |
 | `backup create`, `backup list` | Make a backup now, or list the ones there are. |
-| `backup restore` | Replace the database with a backup. Marrow must be stopped. See [[Backups and Restoring]]. |
+| `backup restore` | Replace the database with a backup. Marrow must be stopped. For a file in the `backups` folder, the name is enough. See [[Backups and Restoring]]. |
 | `doctor` | Prints the same checks as Settings, Health, and exits with an error when one fails, so it can be used in scripts. |
 | `tunnel check` | Checks the Cloudflare Tunnel ([[Remote Access]]). |
 | `version` | Prints the version. |

@@ -53,8 +53,20 @@ Nothing is built or uploaded by hand. If a platform fails, fix the cause and rel
 ## Steps
 
 1. Make sure `main` is green in CI ([[Development]] lists the gates).
-2. Write the release notes: what changed, for someone who runs Marrow at home. Plain British English.
-3. Set `"version"` in `web/package.json`, commit, tag and push:
+2. Record the database layout, and commit what it writes:
+
+   ```bash
+   internal/db/release-schema.sh v0.1.1
+   ```
+
+   It adds any new migrations to `internal/db/migrations.lock`, which can never be changed after that, and keeps this release's layout so that updating from it is always tested. Then the update tests must pass:
+
+   ```bash
+   go test ./internal/db ./internal/app ./internal/api
+   ```
+
+3. Write the release notes: what changed, for someone who runs Marrow at home. Plain British English. Never tell people to do anything to the database or to make a backup first: Marrow does both itself ([[Updating]]).
+4. Set `"version"` in `web/package.json`, commit, tag and push:
 
    ```bash
    git tag v0.1.1
@@ -64,8 +76,8 @@ Nothing is built or uploaded by hand. If a platform fails, fix the cause and rel
    git push origin main v0.1.1
    ```
 
-4. Wait for the Release workflow (about 15 minutes).
-5. Check the result, every time:
+5. Wait for the Release workflow (about 15 minutes).
+6. Check the result, every time:
 
    ```bash
    gh release view v0.1.1 --repo usersaynoso/Marrow --json isPrerelease,assets --jq '{pre: .isPrerelease, files: (.assets | length)}'
@@ -77,13 +89,25 @@ Nothing is built or uploaded by hand. If a platform fails, fix the cause and rel
    docker buildx imagetools inspect ghcr.io/usersaynoso/marrow:0.1.1
    ```
 
-A release is not finished until both checks pass.
+   Last, check that anyone can pull the image without signing in. This asks for it as a stranger would:
+
+   ```bash
+   curl -fsS -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $(curl -fsS 'https://ghcr.io/token?scope=repository:usersaynoso/marrow:pull' | sed 's/.*"token":"\([^"]*\)".*/\1/')" -H 'Accept: application/vnd.oci.image.index.v1+json' https://ghcr.io/v2/usersaynoso/marrow/manifests/0.1.1
+   ```
+
+   It must say `200`. If it fails, the package is private and nobody else can pull it. The owner can change that on GitHub: open the `marrow` package, then Package settings, Change visibility, Public.
+
+A release is not finished until all three checks pass.
+
+## Trakt in a release
+
+Release builds carry the client ID of Marrow's own Trakt app. It comes from a repository secret, `TRAKT_CLIENT_ID`, and is never committed. If the secret is missing, the release still builds, but nobody can use Trakt with it. After a release, open Settings, Trakt on an installed copy: **Built-in Trakt app** should say Yes.
 
 ## No leftover build files
 
 Once a release is published, the only copies worth keeping are the 13 files on the release and the image in the registry. Everything else goes:
 
-- **On GitHub.** The Release workflow ends by deleting every Actions artifact and build cache in the repository.
+- **On GitHub.** The Release workflow ends by deleting every Actions artifact and build cache in the repository. CI keeps its own working files for a day, or three for a failed browser test report.
 - **In the workflow.** `release-files.sh` removes the per-platform build folders as it packs them.
 - **On your machine.** A rehearsal fills `dist/`. Delete it when you are done. Never commit it (git ignores it).
 
