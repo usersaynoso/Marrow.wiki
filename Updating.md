@@ -4,7 +4,7 @@ Install the new version and start it. That is all. Marrow brings its own databas
 
 Marrow looks for a newer version twice a day and tells admins under Settings, About, with the steps for your system and commands to copy. **Check now** looks at once, and **What is new** shows the release notes. Marrow never installs an update by itself.
 
-Every release so far is a pre-release, so choose **Beta** under **Releases to follow**. **Stable** has nothing to offer yet.
+Every release so far is a pre-release, so Marrow follows **Beta** under **Releases to follow** unless you choose otherwise. **Stable** has nothing to offer yet. Versions before 0.1.8 started on Stable: if yours says Stable, change it to Beta.
 
 The files are on the [releases page](https://github.com/usersaynoso/Marrow/releases). [[Installing]] says which one is yours.
 

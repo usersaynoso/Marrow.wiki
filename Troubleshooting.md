@@ -64,7 +64,7 @@ You have started an older version on a database that a newer one has updated. No
 
 ### Marrow says there is no stable release
 
-Every release so far is a pre-release. Under Settings, About, set **Releases to follow** to **Beta**.
+Every release so far is a pre-release. Under Settings, About, check that **Releases to follow** says **Beta**, which is what Marrow uses unless someone chose **Stable**. Versions before 0.1.8 started on Stable, which has nothing in it yet.
 
 ## Finding and downloading
 
